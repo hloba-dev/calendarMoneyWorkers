@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Календарь рабочих дней</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">Календарь рабочих дней</h1>
+    <div class="header-actions">
+      <span class="user-name"><%= user.login %></span>
+      <form method="post" action="/logout">
+        <button type="submit" class="btn btn-ghost">Выйти</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <button type="button" id="prev-month" class="btn btn-ghost" aria-label="Предыдущий месяц">&larr;</button>
+      <div id="month-label" class="month-label"></div>
+      <button type="button" id="next-month" class="btn btn-ghost" aria-label="Следующий месяц">&rarr;</button>
+      <button type="button" id="today-btn" class="btn btn-secondary">Сегодня</button>
+    </div>
+
+    <div class="weekday-row" aria-hidden="true">
+      <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div>
+      <div class="weekend">Сб</div><div class="weekend">Вс</div>
+    </div>
+
+    <div id="calendar" class="calendar" aria-live="polite"></div>
+  </main>
+
+  <script src="/js/calendar.js"></script>
+</body>
+</html>
